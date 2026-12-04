@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohamed Tarek | IT Supervisor, IT Support & Network Engineer</title>
+<meta name="description" content="Portfolio of Mohamed Tarek, IT Supervisor in hospitality IT: user support, Microsoft 365 administration, Active Directory, networks, OPERA Cloud and FortiGate. Open to IT support, network and Microsoft 365 roles in Egypt and the Gulf.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --bg:#0a0e14; --bg2:#0d1420; --panel:#101827; --line:#1e2c42; --line2:#2a3d5c;
+  --text:#e8eef7; --muted:#9db0ca; --faint:#6b7d99;
+  --teal:#5eead4; --teal2:#2dd4bf; --blue:#60a5fa;
+  --fd:"Space Grotesk",system-ui,sans-serif; --fb:"Inter",system-ui,sans-serif; --fm:"JetBrains Mono",ui-monospace,monospace;
+  --rad:18px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:800px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 24px 64px;overflow:hidden;
+  background:radial-gradient(900px 500px at 18% 12%,rgba(20,90,140,.32),transparent 60%),radial-gradient(800px 480px at 85% 85%,rgba(20,110,100,.22),transparent 60%),var(--bg)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.hero .in{position:relative;z-index:2;max-width:900px}
+.pill{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(94,234,212,.4);background:rgba(94,234,212,.07);color:var(--teal);border-radius:99px;padding:8px 18px;font-family:var(--fm);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;animation:fade 1s both}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pulse 2.2s infinite}
+h1{font-family:var(--fd);font-size:clamp(46px,10vw,104px);font-weight:700;line-height:1.02;letter-spacing:-.02em;margin:26px 0 18px;
+  background:linear-gradient(92deg,#fff 0%,#fff 30%,var(--teal) 50%,var(--blue) 70%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 8s linear infinite,rise .9s .1s cubic-bezier(.2,.7,.2,1) both}
+.role{font-family:var(--fd);font-size:clamp(18px,3.4vw,27px);color:var(--muted);font-weight:500;min-height:1.5em;animation:fade 1.4s .5s both}
+.role b{color:var(--text);font-weight:600;border-right:2px solid var(--teal);padding-right:4px;animation:blink .8s steps(1) infinite}
+.lede{max-width:640px;margin:22px auto 0;color:var(--muted);font-size:clamp(15px,2vw,17px);animation:fade 1.6s .8s both}
+.cta{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fade 1.8s 1s both}
+.btn{display:inline-block;padding:15px 32px;border-radius:12px;font-weight:600;font-size:15px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.btn.p{background:linear-gradient(92deg,var(--teal2),#3b82f6);color:#04121c}
+.btn.s{border:1px solid var(--line2);color:var(--text);background:rgba(255,255,255,.02)}
+.btn:hover{transform:translateY(-3px)}
+.btn.p:hover{box-shadow:0 14px 36px rgba(45,212,191,.3)}
+.btn.s:hover{border-color:var(--teal);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:58px;animation:fade 2s 1.2s both}
+.stat{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:var(--rad);padding:20px 28px;min-width:150px;text-align:center;backdrop-filter:blur(6px)}
+.stat b{display:block;font-family:var(--fd);font-size:34px;font-weight:700;color:var(--teal)}
+.stat span{font-family:var(--fm);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:var(--faint);font-size:12px;letter-spacing:.2em;text-transform:uppercase;z-index:2;animation:bob 2.6s ease-in-out infinite}
+.scrollhint:after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--teal),transparent)}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:center;gap:4px 26px;flex-wrap:wrap;padding:14px 16px;background:rgba(10,14,20,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);font-size:13.5px;font-weight:500}
+nav a{color:var(--muted);padding:4px 2px;transition:color .2s}
+nav a:hover{color:var(--teal)}
+
+/* ---------- sections ---------- */
+section{padding:104px 0}
+.sechead{margin-bottom:48px}
+.overline{display:flex;align-items:center;gap:14px;color:var(--teal);font-family:var(--fm);font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+.overline:before{content:"";width:34px;height:1px;background:var(--teal)}
+h2{font-family:var(--fd);font-size:clamp(30px,5.4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.sub{color:var(--muted);margin:16px 0 0;max-width:560px;font-size:16px}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+
+/* ---------- cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:18px}
+.card{background:linear-gradient(165deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--rad);padding:26px;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 20% 0%,rgba(94,234,212,.06),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-6px);border-color:rgba(94,234,212,.5);box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.card:hover:before{opacity:1}
+.card h3{font-family:var(--fd);font-size:18px;font-weight:600;color:var(--text);margin-bottom:14px}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.65}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:12.5px;font-weight:500;padding:7px 13px;border-radius:99px;background:rgba(96,165,250,.08);border:1px solid #2b3d63;color:#cfe0ff;transition:border-color .2s,background .2s}
+.chip:hover{border-color:var(--blue);background:rgba(96,165,250,.16)}
+
+.bar{margin:16px 0}
+.bar .lbl{display:flex;justify-content:space-between;font-size:13.5px;color:var(--text);margin-bottom:7px}
+.bar .lbl em{font-style:normal;color:var(--teal);font-family:var(--fd);font-size:12.5px}
+.track{height:7px;background:#141e33;border-radius:8px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--teal2),var(--blue));transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.note{font-size:12px;color:var(--faint);margin-top:12px}
+
+/* ---------- experience ---------- */
+.tl{position:relative;padding-left:34px;border-left:1px solid var(--line)}
+.job{position:relative;margin-bottom:52px;background:linear-gradient(165deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--rad);padding:28px 30px;transition:transform .3s,border-color .3s}
+.job:hover{transform:translateX(4px);border-color:rgba(94,234,212,.4)}
+.job:last-child{margin-bottom:0}
+.job:before{content:"";position:absolute;left:-42px;top:34px;width:13px;height:13px;border-radius:50%;background:var(--teal2);box-shadow:0 0 0 6px rgba(45,212,191,.14);animation:pulse 2.6s infinite}
+.job .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.job h3{font-family:var(--fd);font-size:21px;font-weight:600}
+.job .d{font-family:var(--fm);color:var(--teal);font-size:12px;font-weight:500;letter-spacing:.04em;border:1px solid rgba(94,234,212,.35);background:rgba(94,234,212,.07);border-radius:99px;padding:5px 14px}
+.job .co{color:var(--muted);font-size:14px;margin:8px 0 14px}
+.job li{margin:8px 0 8px 18px;color:#c6d2e6;font-size:15px;line-height:1.6}
+.job li::marker{color:var(--teal2)}
+
+/* ---------- certifications ---------- */
+.badge{display:inline-block;font-family:var(--fm);font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 11px;border-radius:99px;margin-left:10px;vertical-align:middle}
+.ok{background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.35)}
+.wip{background:rgba(245,158,11,.12);color:#fcd34d;border:1px solid rgba(245,158,11,.32)}
+.edu{margin-top:26px;border:1px dashed var(--line2);border-radius:var(--rad);padding:20px 26px;color:var(--muted);font-size:14.5px}
+.edu b{color:var(--text);font-family:var(--fd);font-weight:600}
+
+/* ---------- projects ---------- */
+.proj{display:grid;grid-template-columns:1.25fr .75fr;gap:0;border:1px solid var(--line);border-radius:calc(var(--rad) + 4px);overflow:hidden;background:linear-gradient(165deg,var(--panel),var(--bg2));transition:transform .3s,border-color .3s,box-shadow .3s}
+.proj:hover{transform:translateY(-6px);border-color:rgba(94,234,212,.5);box-shadow:0 20px 48px rgba(0,0,0,.5)}
+.proj .body{padding:38px 36px}
+.proj .meta{font-family:var(--fm);font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.proj h3{font-family:var(--fd);font-size:26px;font-weight:700;letter-spacing:-.01em;margin-bottom:14px}
+.proj p{color:var(--muted);font-size:15px;line-height:1.7}
+.proj .chips{margin-top:22px}
+.proj .side{position:relative;min-height:220px;background:radial-gradient(500px 300px at 70% 30%,rgba(96,165,250,.16),transparent 70%),radial-gradient(400px 260px at 20% 90%,rgba(45,212,191,.14),transparent 70%),#0b1220;display:flex;align-items:center;justify-content:center}
+.proj .side svg{width:64%;max-width:280px;opacity:.9}
+
+/* ---------- contact ---------- */
+.contact .panel{position:relative;border:1px solid var(--line);border-radius:calc(var(--rad) + 6px);padding:72px 40px;text-align:center;overflow:hidden;
+  background:radial-gradient(700px 360px at 50% -10%,rgba(94,234,212,.1),transparent 65%),linear-gradient(165deg,var(--panel),var(--bg2))}
+.contact h2{font-size:clamp(30px,6vw,52px)}
+.contact .sub{margin:18px auto 0}
+.mailto{display:inline-block;margin-top:34px;font-family:var(--fd);font-weight:600;font-size:clamp(17px,3vw,22px);padding:18px 38px;border-radius:14px;border:1px solid rgba(94,234,212,.5);color:var(--teal);transition:.25s}
+.mailto:hover{background:rgba(94,234,212,.08);transform:translateY(-3px);box-shadow:0 14px 34px rgba(45,212,191,.2)}
+.minigrid{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.minigrid a,.minigrid div.mini{display:flex;flex-direction:column;gap:4px;min-width:190px;padding:18px 22px;border:1px solid var(--line);border-radius:var(--rad);background:rgba(255,255,255,.025);color:var(--text);font-size:14.5px;transition:transform .25s,border-color .25s}
+.minigrid a:hover{transform:translateY(-4px);border-color:rgba(94,234,212,.5)}
+.minigrid b{font-family:var(--fb);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--faint)}
+footer{text-align:center;color:var(--faint);font-size:13px;padding:44px 20px 54px;border-top:1px solid var(--line);margin-top:60px}
+
+@keyframes shine{to{background-position:-220% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes blink{50%{border-color:transparent}}
+@keyframes pulse{50%{box-shadow:0 0 0 11px rgba(45,212,191,0)}}
+@keyframes bob{50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ---------- mobile ---------- */
+@media(max-width:760px){
+  .wrap{padding:0 20px}
+  section{padding:76px 0}
+  .hero{min-height:700px;padding:88px 20px 76px}
+  .cta{flex-direction:column;align-items:stretch;max-width:320px;margin-left:auto;margin-right:auto}
+  .btn{text-align:center}
+  .stats{gap:12px;margin-top:44px}
+  .stat{padding:16px 18px;min-width:calc(50% - 6px);flex:1}
+  .stat b{font-size:28px}
+  nav{gap:4px 16px;font-size:12.5px;padding:12px 10px}
+  .tl{padding-left:22px}
+  .job{padding:22px 20px}
+  .job:before{left:-30px;width:11px;height:11px}
+  .proj{grid-template-columns:1fr}
+  .proj .side{min-height:160px;order:-1}
+  .proj .body{padding:28px 24px}
+  .contact .panel{padding:52px 22px}
+  .minigrid a,.minigrid div.mini{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="c"></canvas>
+  <div class="in">
+    <span class="pill"><span class="dot"></span>Available for new roles</span>
+    <h1>Mohamed Tarek</h1>
+    <div class="role">IT Supervisor | <b id="t"></b></div>
+    <p class="lede">Hospitality IT, from the help desk to the core network. 3+ years keeping resorts and cruise operations online.</p>
+    <div class="cta">
+      <a class="btn p" href="#contact">Get in touch</a>
+      <a class="btn s" href="#experience">View experience</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-n="3" data-s="+">0</b><span>Years in hospitality IT</span></div>
+      <div class="stat"><b data-n="150" data-s="+">0</b><span>PCs supported</span></div>
+      <div class="stat"><b data-n="2">0</b><span>Resort &amp; cruise employers</span></div>
+    </div>
+  </div>
+  <div class="scrollhint">Scroll</div>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#certs">Certifications</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main class="wrap">
+
+<section id="about" class="rv">
+  <div class="sechead">
+    <div class="overline">01 · About</div>
+    <h2>About</h2>
+    <p class="sub">Hospitality IT, from the help desk to the core network.</p>
+  </div>
+  <p style="line-height:1.8;color:#c6d2e6;font-size:17.5px;max-width:760px">IT Supervisor with 3+ years in hospitality IT: user support, Microsoft 365 administration, VPN, ticketing systems, networks and on-site infrastructure for resorts and cruise operations. I lead a support team, work with vendors, and keep service levels high for staff and guests. CompTIA Network+ certified. Based in Egypt, open to IT support, network and Microsoft 365 roles in Egypt and the Gulf.</p>
+</section>
+
+<section id="skills" class="rv">
+  <div class="sechead">
+    <div class="overline">02 · Skills</div>
+    <h2>Skills</h2>
+    <p class="sub">What I run and support every day.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>Networking</h3><div class="chips"><span class="chip">Aruba</span><span class="chip">Cisco</span><span class="chip">MikroTik</span><span class="chip">FortiGate</span><span class="chip">Hotel-wide Wi-Fi</span><span class="chip">VPN</span><span class="chip">Cabling</span></div></div>
+    <div class="card"><h3>Systems &amp; Cloud</h3><div class="chips"><span class="chip">Microsoft 365</span><span class="chip">Active Directory</span><span class="chip">File server</span><span class="chip">VMware</span><span class="chip">Linux support</span></div></div>
+    <div class="card"><h3>Hospitality Stack</h3><div class="chips"><span class="chip">Oracle OPERA Cloud PMS</span><span class="chip">Oracle Simphony POS</span><span class="chip">E-invoicing</span><span class="chip">Mitel PBX</span><span class="chip">Hoteplus IPTV</span></div></div>
+    <div class="card"><h3>Operations</h3><div class="chips"><span class="chip">Ticketing systems</span><span class="chip">Incident response</span><span class="chip">Asset management</span><span class="chip">CCTV</span><span class="chip">UPS</span><span class="chip">IP telephony</span></div></div>
+  </div>
+  <div class="grid" style="margin-top:18px">
+    <div class="card"><h3>Focus areas</h3>
+      <div class="bar"><div class="lbl"><span>Networks &amp; firewalls</span><em>90%</em></div><div class="track"><div class="fill" data-w="90"></div></div></div>
+      <div class="bar"><div class="lbl"><span>Microsoft 365 &amp; Active Directory</span><em>88%</em></div><div class="track"><div class="fill" data-w="88"></div></div></div>
+      <div class="bar"><div class="lbl"><span>Hospitality systems</span><em>92%</em></div><div class="track"><div class="fill" data-w="92"></div></div></div>
+      <div class="bar"><div class="lbl"><span>Team leadership &amp; vendors</span><em>85%</em></div><div class="track"><div class="fill" data-w="85"></div></div></div>
+      <p class="note">Bars show where my day-to-day time goes, not test scores.</p>
+    </div>
+    <div class="card"><h3>Professional</h3><div class="chips"><span class="chip">Team leadership</span><span class="chip">Vendor coordination</span><span class="chip">Project coordination</span><span class="chip">Time management</span><span class="chip">Communication</span></div>
+      <h3 style="margin-top:24px">Languages</h3><div class="chips"><span class="chip">Arabic (Native)</span><span class="chip">English (B1)</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="rv">
+  <div class="sechead">
+    <div class="overline">03 · Experience</div>
+    <h2>Experience</h2>
+    <p class="sub">Resorts and cruise operations, Sharm el-Sheikh.</p>
+  </div>
+  <div class="tl">
+    <div class="job">
+      <div class="top"><h3>IT Supervisor</h3><span class="d">01/2026 · Present</span></div>
+      <div class="co">Sunrise Resorts · Sharm el-Sheikh</div>
+      <ul>
+        <li>Lead the IT team and prioritize support requests to improve response times.</li>
+        <li>Administer Microsoft 365 accounts and licensing, VPN access and the ticketing system.</li>
+        <li>Manage Active Directory (main and additional domain controllers) and the file server.</li>
+        <li>Run Oracle OPERA Cloud PMS, Simphony POS, e-invoicing, Mitel PBX and Hoteplus IPTV.</li>
+        <li>Maintain Aruba, Cisco and MikroTik switching, FortiGate firewall and hotel-wide Wi-Fi.</li>
+        <li>Support 150+ PCs and 20 laptops, with upgrades and software installs across the resort.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="top"><h3>IT Specialist</h3><span class="d">06/2023 · 12/2025</span></div>
+      <div class="co">Sunrise Resorts &amp; Cruises</div>
+      <ul>
+        <li>Handled IT operations and support requests for staff and guests.</li>
+        <li>Supported networks, cabling, CCTV, UPS and IP telephony on site.</li>
+        <li>Rolled out software updates across multiple resorts and cruise lines.</li>
+        <li>Trained employees and managers on technology tools.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="certs" class="rv">
+  <div class="sechead">
+    <div class="overline">04 · Certifications</div>
+    <h2>Certifications &amp; Learning</h2>
+    <p class="sub">Earned and in progress, labeled honestly.</p>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>CompTIA Network+ <span class="badge ok">Earned</span></h3><p>Vendor-neutral networking certification.</p></div>
+    <div class="card"><h3>Problem Solving Management <span class="badge ok">Earned</span></h3><p>Almentor, 08/2026. Credential ID: qwmcr3x3j</p></div>
+    <div class="card"><h3>Fortinet NSE 1, 2 and 3 <span class="badge wip">In progress</span></h3><p>Cybersecurity fundamentals, Next Generation Firewall and FortiGate 7.6 Operator, via the Fortinet Training Institute.</p></div>
+    <div class="card"><h3>Cisco Networking Academy <span class="badge wip">In progress</span></h3><p>Networking Basics, Operating Systems Basics and Linux Essentials.</p></div>
+  </div>
+  <div class="edu"><b>Education</b> · Information Systems and Management, Higher Institute of Computers and Information Systems, Shubra El Kheima (2021).</div>
+</section>
+
+<section id="projects" class="rv">
+  <div class="sechead">
+    <div class="overline">05 · Projects</div>
+    <h2>Projects</h2>
+    <p class="sub">Beyond the day job.</p>
+  </div>
+  <div class="proj">
+    <div class="body">
+      <div class="meta">Solo side project</div>
+      <h3>Housing</h3>
+      <p>A SaaS web application I built solo, including deployment, version control with GitHub and live demos. It shows I can take an idea from code to a running product.</p>
+      <div class="chips"><span class="chip">SaaS</span><span class="chip">Deployment</span><span class="chip">GitHub</span><span class="chip">Live demos</span></div>
+    </div>
+    <div class="side">
+      <svg viewBox="0 0 220 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="18" width="192" height="124" rx="10" stroke="#2a3d5c" stroke-width="2"/>
+        <rect x="14" y="18" width="192" height="30" rx="10" stroke="#2a3d5c" stroke-width="2"/>
+        <circle cx="30" cy="33" r="4" fill="#5eead4"/><circle cx="44" cy="33" r="4" fill="#60a5fa"/><circle cx="58" cy="33" r="4" fill="#2a3d5c"/>
+        <rect x="30" y="64" width="72" height="10" rx="5" fill="#5eead4" opacity=".85"/>
+        <rect x="30" y="84" width="112" height="8" rx="4" fill="#2a3d5c"/>
+        <rect x="30" y="100" width="96" height="8" rx="4" fill="#2a3d5c"/>
+        <rect x="30" y="120" width="54" height="12" rx="6" fill="#60a5fa" opacity=".8"/>
+        <rect x="140" y="64" width="50" height="68" rx="8" stroke="#60a5fa" stroke-width="1.5" opacity=".7"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact rv">
+  <div class="panel">
+    <div class="overline" style="justify-content:center">06 · Contact</div>
+    <h2>Let's talk</h2>
+    <p class="sub" style="text-align:center">Open to IT support, network and Microsoft 365 roles in Egypt and the Gulf.</p>
+    <a class="mailto" href="mailto:www.medo.mt90@gmail.com" target="_blank">www.medo.mt90@gmail.com</a>
+    <div class="minigrid">
+      <a href="tel:+201270080682"><b>Phone</b>+20 127 008 0682</a>
+      <a href="https://www.linkedin.com/in/mohammad-tarek-797691249" target="_blank"><b>LinkedIn</b>mohammad-tarek-797691249</a>
+      <div class="mini"><b>Location</b>Al Qanater Al Khayriyah, Qalyubia, Egypt</div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>&copy; Mohamed Tarek · Built with plain HTML, CSS and JS</footer>
+
+<script>
+var words=["IT Support & Network Engineer","Microsoft 365 Administrator","FortiGate | Aruba | Cisco","Hospitality IT Specialist"],wi=0,ci=0,del=false,t=document.getElementById("t");
+function tick(){var w=words[wi];ci+=del?-1:1;t.textContent=w.slice(0,ci);var d=del?32:66;if(!del&&ci==w.length){del=true;d=1500}else if(del&&ci==0){del=false;wi=(wi+1)%words.length;d=350}setTimeout(tick,d)}tick();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");e.target.querySelectorAll(".fill").forEach(function(f){f.style.width=f.dataset.w+"%"})}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+document.querySelectorAll("[data-n]").forEach(function(el){var n=+el.dataset.n,s=el.dataset.s||"",i=0;var iv=setInterval(function(){i+=Math.max(1,Math.ceil(n/40));if(i>=n){i=n;clearInterval(iv)}el.textContent=i+s},40)});
+/* --- hero background: Three.js particle globe with 2D fallback --- */
+var c=document.getElementById("c");
+function fallback2D(){var x=c.getContext("2d"),P=[];if(!x)return;
+function rs(){c.width=c.offsetWidth;c.height=c.offsetHeight;P=[];var n=Math.min(70,Math.floor(c.width/16));for(var i=0;i<n;i++)P.push({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5})}
+rs();window.addEventListener("resize",rs);
+(function dr(){x.clearRect(0,0,c.width,c.height);P.forEach(function(p,i){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>c.width)p.vx*=-1;if(p.y<0||p.y>c.height)p.vy*=-1;x.fillStyle="#5eead4";x.beginPath();x.arc(p.x,p.y,2,0,6.3);x.fill();for(var j=i+1;j<P.length;j++){var q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){x.strokeStyle="rgba(96,165,250,"+(1-d/130)*.5+")";x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});requestAnimationFrame(dr)})();}
+(function(){
+var ok=false;
+try{
+if(window.THREE){
+var test=document.createElement("canvas");ok=!!(test.getContext("webgl")||test.getContext("experimental-webgl"));}
+}catch(e){}
+if(!ok){fallback2D();return}
+try{
+var W=c.offsetWidth,H=c.offsetHeight;
+var renderer=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+renderer.setSize(W,H,false);
+var scene=new THREE.Scene();
+var cam=new THREE.PerspectiveCamera(55,W/H,.1,100);cam.position.z=7.2;
+var group=new THREE.Group();scene.add(group);
+/* particle globe */
+var N=420,pos=new Float32Array(N*3),R=2.75;
+for(var i=0;i<N;i++){var th=Math.acos(2*Math.random()-1),ph=Math.random()*Math.PI*2,r=R*(.82+Math.random()*.18);
+pos[i*3]=r*Math.sin(th)*Math.cos(ph);pos[i*3+1]=r*Math.cos(th)*.92;pos[i*3+2]=r*Math.sin(th)*Math.sin(ph);}
+var geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
+var pts=new THREE.Points(geo,new THREE.PointsMaterial({color:0x5eead4,size:.045,transparent:true,opacity:.95,sizeAttenuation:true}));
+group.add(pts);
+/* wireframe shells */
+var w1=new THREE.Mesh(new THREE.IcosahedronGeometry(2.3,1),new THREE.MeshBasicMaterial({color:0x60a5fa,wireframe:true,transparent:true,opacity:.14}));
+var w2=new THREE.Mesh(new THREE.IcosahedronGeometry(1.35,0),new THREE.MeshBasicMaterial({color:0x5eead4,wireframe:true,transparent:true,opacity:.22}));
+group.add(w1);group.add(w2);
+/* connective lines between near particles */
+var lp=[];for(var a=0;a<N;a++){for(var b=a+1;b<N;b++){var dx=pos[a*3]-pos[b*3],dy=pos[a*3+1]-pos[b*3+1],dz=pos[a*3+2]-pos[b*3+2];if(dx*dx+dy*dy+dz*dz<.32){lp.push(pos[a*3],pos[a*3+1],pos[a*3+2],pos[b*3],pos[b*3+1],pos[b*3+2]);}}}
+var lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.BufferAttribute(new Float32Array(lp),3));
+group.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x60a5fa,transparent:true,opacity:.16})));
+/* drifting dust */
+var D=260,dp=new Float32Array(D*3);for(var k=0;k<D;k++){dp[k*3]=(Math.random()-.5)*14;dp[k*3+1]=(Math.random()-.5)*8;dp[k*3+2]=(Math.random()-.5)*6-1;}
+var dg=new THREE.BufferGeometry();dg.setAttribute("position",new THREE.BufferAttribute(dp,3));
+scene.add(new THREE.Points(dg,new THREE.PointsMaterial({color:0x9db0ca,size:.02,transparent:true,opacity:.5})));
+var mx=0,my=0,tx=0,ty=0;
+window.addEventListener("pointermove",function(e){tx=(e.clientX/window.innerWidth-.5);ty=(e.clientY/window.innerHeight-.5);});
+function rsz(){W=c.offsetWidth;H=c.offsetHeight;renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();}
+window.addEventListener("resize",rsz);
+(function anim(t){requestAnimationFrame(anim);
+mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+group.rotation.y+=.0016;group.rotation.x=.18+my*.5;group.rotation.y+=mx*.02;
+w1.rotation.x-=.0011;w1.rotation.y-=.0009;w2.rotation.x+=.0021;w2.rotation.y+=.0017;
+renderer.render(scene,cam);})(0);
+}catch(e){fallback2D();}
+})();
+</script>
+</body>
+</html>
